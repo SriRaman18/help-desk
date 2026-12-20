@@ -14,6 +14,7 @@ import {
 } from '@mui/material';
 import { listTickets } from '../api/tickets';
 import type { Status, Ticket } from '../types/ticket';
+import '../styles/TicketList.css';
 
 // Owns the state and the data fetching for the screen.
 export default function TicketList() {
@@ -64,8 +65,11 @@ export default function TicketList() {
   function renderContent() {
     if (loading) {
       return (
-        <Box sx={{ display: 'flex', justifyContent: 'center', py: 4 }}>
-          <CircularProgress aria-label="Loading tickets" />
+        <Box className="state-centered">
+          <CircularProgress size={32} thickness={4} aria-label="Loading tickets" />
+          <Typography variant="body2" className="state-hint">
+            Loading tickets…
+          </Typography>
         </Box>
       );
     }
@@ -74,8 +78,10 @@ export default function TicketList() {
       return (
         <Alert
           severity="error"
+          variant="outlined"
+          className="error-alert"
           action={
-            <Button color="inherit" size="small" onClick={handleRetry}>
+            <Button color="error" variant="contained" size="small" disableElevation onClick={handleRetry}>
               Retry
             </Button>
           }
@@ -86,18 +92,28 @@ export default function TicketList() {
     }
 
     if (tickets.length === 0) {
-      return <Typography color="text.secondary">No {status} tickets.</Typography>;
+      return (
+        <Box className="state-centered">
+          <Typography className="state-title">No {status} tickets.</Typography>
+          <Typography variant="body2" className="state-hint">
+            {status === 'open' ? 'All caught up. Nothing needs attention.' : 'Nothing has been closed yet.'}
+          </Typography>
+        </Box>
+      );
     }
 
     return (
-      <List>
-        {tickets.map(ticket => (
-          <ListItem key={ticket.id} divider>
-            <ListItemText primary={ticket.title} />
+      <List disablePadding>
+        {tickets.map((ticket, index) => (
+          // key stays ticket.id (stable); the visible number is just the position.
+          <ListItem key={ticket.id} className="ticket-row">
+            <span className="ticket-serial">{index + 1}</span>
+            <ListItemText primary={ticket.title} className="ticket-title" />
             <Chip
-              label={ticket.status}
-              color={ticket.status === 'open' ? 'primary' : 'default'}
+              label={ticket.status === 'open' ? 'Open' : 'Closed'}
               size="small"
+              icon={<span className="status-dot" />}
+              className={`status-chip status-${ticket.status}`}
             />
           </ListItem>
         ))}
@@ -112,11 +128,12 @@ export default function TicketList() {
         value={status}
         onChange={(_event, newStatus: Status) => handleStatusChange(newStatus)}
         aria-label="Ticket status filter"
+        className="status-tabs"
       >
-        <Tab label="Open" value="open" />
-        <Tab label="Closed" value="closed" />
+        <Tab label="Open" value="open" disableRipple />
+        <Tab label="Closed" value="closed" disableRipple />
       </Tabs>
-      <Box sx={{ mt: 2 }}>{renderContent()}</Box>
+      <Box className="ticket-content">{renderContent()}</Box>
     </>
   );
 }

@@ -1,0 +1,130 @@
+/* Styles for the ticket list screen (src/components/TicketList.tsx). */
+
+/* ---- Open / Closed tabs: a pill-shaped toggle ---- */
+.status-tabs {
+  display: inline-flex;
+  min-height: 0;
+  padding: 4px;
+  background: #f1f2f6;
+  border-radius: 999px;
+}
+
+/* MUI's underline indicator becomes the white "selected" pill behind the tab. */
+.status-tabs .MuiTabs-indicator {
+  height: 100%;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.12);
+}
+
+.status-tabs .MuiTab-root {
+  z-index: 1;
+  min-height: 0;
+  min-width: 96px;
+  padding: 8px 20px;
+  border-radius: 999px;
+  color: #6b7280;
+}
+
+.status-tabs .MuiTab-root.Mui-selected {
+  color: #111827;
+}
+
+/* Fixed minimum height so the card doesn't jump between list, loader and empty states. */
+.ticket-content {
+  margin-top: 20px;
+  min-height: 180px;
+}
+
+/* ---- Ticket rows ---- */
+.ticket-row {
+  gap: 16px;
+  padding: 12px;
+  border-radius: 8px;
+  transition: background-color 150ms;
+}
+
+.ticket-row:hover {
+  background: #f8f9fc;
+}
+
+.ticket-row + .ticket-row {
+  border-top: 1px solid #eceef3;
+}
+
+.ticket-serial {
+  flex-shrink: 0;
+  min-width: 40px;
+  padding: 4px 0;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: #4f46e5;
+  background: #eef2ff;
+  border-radius: 6px;
+}
+
+.ticket-title .MuiListItemText-primary {
+  font-weight: 500;
+}
+
+/* ---- Status chip with a coloured dot ---- */
+.status-chip {
+  font-weight: 600;
+  border-radius: 999px;
+}
+
+.status-chip .MuiChip-icon {
+  margin-left: 8px;
+  margin-right: -2px;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.status-open {
+  background: #ecfdf5;
+  color: #047857;
+}
+
+.status-open .status-dot {
+  background: #10b981;
+}
+
+.status-closed {
+  background: #f3f4f6;
+  color: #4b5563;
+}
+
+.status-closed .status-dot {
+  background: #9ca3af;
+}
+
+/* ---- Loading and empty states ---- */
+.state-centered {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center; /* centred inside the fixed-height area */
+  text-align: center;
+  min-height: 180px;
+}
+
+.state-title {
+  font-weight: 600;
+}
+
+.state-hint {
+  margin-top: 8px;
+  color: #6b7280;
+}
+
+/* ---- Error ---- */
+.error-alert {
+  align-items: center;
+  background: #fef2f2;
+  border-color: #fecaca;
+}

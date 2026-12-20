@@ -1,0 +1,30 @@
+/* Page layout: header and the white card (src/App.tsx). */
+
+.page {
+  min-height: 100vh;
+  padding: 64px 0;
+}
+
+.page-title {
+  margin-bottom: 24px;
+}
+
+.card {
+  width: 100%; /* always the full container width, whatever is inside */
+  padding: 24px;
+  border: 1px solid #eceef3;
+  box-shadow:
+    0 1px 2px rgba(16, 24, 40, 0.04),
+    0 8px 24px rgba(16, 24, 40, 0.06);
+}
+
+/* Smaller screens: less spacing. */
+@media (max-width: 600px) {
+  .page {
+    padding: 32px 0;
+  }
+
+  .card {
+    padding: 16px;
+  }
+}

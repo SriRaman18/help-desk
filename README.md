@@ -19,8 +19,12 @@ src/
   components/
     TicketList.tsx                the screen: state, fetching, tabs, states, list
     TicketList.test.tsx           regression test + Retry test
+  styles/
+    App.css                       page layout, header and card styles
+    TicketList.css                tabs, ticket rows, status chips, states
+  theme.ts                        MUI theme: colours, font, rounded corners
   App.tsx                         page layout and heading
-  main.tsx                        entry point (adds MUI CssBaseline)
+  main.tsx                        entry point (theme, CssBaseline, injectFirst)
   setupTests.ts                   test setup (jest-dom matchers)
 ```
 
